@@ -2,6 +2,7 @@
 
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <meta name="color-scheme" content="light dark">
+<title>yt-dlp-live-chat-reader</title>
 
 <style>
 	a {
@@ -68,6 +69,8 @@
 <div class="chat-container"></div>
 
 <script>
+	const defaultTitle = document.title;
+
 	const html = (tag, attrs, contents) => {
 		const elem = document.createElement(tag);
 		if (attrs) {
@@ -90,6 +93,8 @@
 
 	file.oninput = () => {
 		if (!file.files[0]) return;
+
+		document.title = file.files[0].name;
 
 		const perfTime = performance.now();
 
@@ -278,5 +283,6 @@
 	clear.onclick = () => {
 		file.value = null;
 		chatContainer.textContent = "";
+		document.title = defaultTitle;
 	}
 </script>
